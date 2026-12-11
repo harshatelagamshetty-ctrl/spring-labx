@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="AgriBid Labs: Spring Boot 4.1 and Spring AI 2.0" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:14532d,100:1e3a8a&height=240&section=header&text=AgriBid%20Labs&fontSize=64&fontColor=ffffff&desc=55%20labs%20%7C%20Spring%20Boot%204.1%20%2B%20Spring%20AI%202.0&descSize=22&descAlignY=68&animation=fadeIn" alt="AgriBid Labs" width="100%"/>
 
 <br/>
 
