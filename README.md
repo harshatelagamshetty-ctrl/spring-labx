@@ -405,7 +405,7 @@ If a key ever reaches git history, revoke it at the provider first, then clean t
 
 ## 👤 Author
 
-**Harsha** (update with your full name)
+**Telagamshetty Harsha Vardhan**
 [GitHub](https://github.com/harshatelagamshetty-ctrl) · [AgriBid Nexus](https://github.com/harshatelagamshetty-ctrl/agribid-nexus) · [LinkedIn](https://www.linkedin.com/in/YOUR-HANDLE) · [Email](mailto:YOUR-EMAIL)
 
 *Open to backend / Spring Boot / AI-engineering roles.*
