@@ -76,10 +76,6 @@ These are the problems the labs are built around. Each one links to the labs tha
 
 ## 🏗️ Architecture
 
-<p align="center">
-  <img src="assets/architecture.svg" alt="AgriBid request path and AI layer" width="100%"/>
-</p>
-
 **Design rule that keeps it testable:** the `ai/` package is isolated. Business services never import `ChatClient`.
 Controllers are the seam: they ask a business service to check ownership, then call into `ai/`.
 Business logic can be tested without a language model.
