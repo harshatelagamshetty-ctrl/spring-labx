@@ -268,7 +268,7 @@ Tick the last column as you finish each lab and commit it.
 |---|---|---|:---:|:---:|
 | A1.1 | Mini Bean Validation with reflection | Easy | ✅ | ✅ |
 | A1.2 | Records, streams and `BigDecimal`: the bid leaderboard | Easy | ✅ | ✅ |
-| A2.1 | Mini IoC container (constructor injection, singletons, cycles) | Medium | ✅ | ☐ |
+| A2.1 | Mini IoC container (constructor injection, singletons, cycles) | Medium | ✅ | ✅ |
 | A2.2 | Reproduce the self-invocation trap with a JDK proxy | Medium | ✅ | ✅|
 | A3.1 | Write your own auto-configuration (a tiny starter) | Medium | 🧩 | ✅ |
 | A3.2 | Typed configuration and profiles | Easy | 🧩 | ✅ |
