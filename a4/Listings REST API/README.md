@@ -90,6 +90,7 @@ curl http://localhost:8080/rest/api/listings/3
 
 (Postman works too. Only POST needs a body.)
 
+
 ## Known limitations
 
 - Data is kept in memory and is lost on restart.
@@ -97,9 +98,12 @@ curl http://localhost:8080/rest/api/listings/3
 - POST returns `200`. A more standard answer is `201 Created` with a `Location` header.
 - Posting the same `cropLotId` twice adds two entries.
 
-## Next steps
+## POSTMAN SCREENSHOTS
+<img width="934" height="454" alt="image" src="https://github.com/user-attachments/assets/e2f6bcba-bb74-42c1-8445-5c1cfade253b" />
 
-- Add a `@RestControllerAdvice` class so a missing listing returns `404`.
-- Return `201` with a `Location` header on POST.
-- Return an empty list `[]` (status `200`) when there are no listings.
-- Add a MockMvc test for the controller.
+<img width="1025" height="451" alt="image" src="https://github.com/user-attachments/assets/b64f610e-f20b-4026-b067-596b0929bc46" />
+
+<img width="945" height="702" alt="image" src="https://github.com/user-attachments/assets/f6ff12e4-b89e-45cf-95b9-8a1c73e24a37" />
+
+
+
