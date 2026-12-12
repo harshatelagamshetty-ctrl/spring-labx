@@ -1,1 +1,397 @@
+# Spring Core – Basics
 
+A simple introduction to the core Spring concepts: IoC, IoC Container, Dependency Injection, Beans, bean configuration, bean selection, and the bean lifecycle.
+
+## 1. Inversion of Control (IoC)
+
+**IoC is a design principle in which Spring takes responsibility for creating and managing application objects instead of the programmer creating and managing them manually.**
+
+Without Spring, we might create an object ourselves:
+
+```java
+Engine engine = new Engine();
+```
+
+With Spring, we can ask Spring to manage the object as a bean.
+
+**Remember:** IoC means the control of object creation and management is transferred to Spring.
+
+## 2. IoC Container
+
+The **IoC Container** is the part of Spring that creates, configures, wires, and manages beans.
+
+Its main responsibilities include:
+
+- Reading bean configuration.
+- Creating bean objects.
+- Injecting dependencies.
+- Managing bean lifecycle.
+- Providing beans when the application needs them.
+
+The two main container interfaces are:
+
+| Interface | Description |
+|---|---|
+| `BeanFactory` | Provides the basic IoC container functionality. |
+| `ApplicationContext` | Provides the basic functionality plus additional application features. |
+
+In typical Spring Boot applications, Spring uses an `ApplicationContext`.
+
+## 3. Dependency Injection (DI)
+
+**Dependency Injection is the technique of providing an object with the dependencies it needs, rather than making the object create those dependencies itself.**
+
+Example:
+
+```java
+public class Engine {
+}
+
+public class Car {
+
+    private final Engine engine;
+
+    public Car(Engine engine) {
+        this.engine = engine;
+    }
+}
+```
+
+Here, `Car` depends on `Engine`. Spring can create the `Engine` bean and inject it through the `Car` constructor.
+
+### Types of Dependency Injection
+
+1. **Constructor Injection** – dependencies are provided through a constructor.
+2. **Setter Injection** – dependencies are provided through setter methods.
+3. **Field Injection** – dependencies are injected directly into fields.
+
+**Recommended:** Prefer constructor injection in Spring applications. It makes required dependencies clear and supports immutable fields.
+
+## 4. What is a Spring Bean?
+
+A **Spring Bean** is an object that is created, configured, and managed by the Spring IoC Container.
+
+For example, when Spring creates and manages an `Engine` object, that object is called an `Engine` bean.
+
+## 5. Registering Beans: `@Configuration` + `@Bean`
+
+One common way to register a bean is to define it explicitly using a `@Bean` method inside a `@Configuration` class.
+
+```java
+public class Engine {
+
+    public void start() {
+        System.out.println("Engine started");
+    }
+}
+```
+
+```java
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Engine engine() {
+        return new Engine();
+    }
+}
+```
+
+What happens?
+
+1. `@Configuration` marks the class as a source of bean definitions.
+2. Spring processes the `@Bean` method.
+3. The method creates and returns an `Engine` object.
+4. Spring registers the returned object as a bean in the IoC Container.
+
+By default, the bean name is the method name: `engine`.
+
+### Why use `@Bean`?
+
+Use `@Bean` when you want to define the object's creation yourself, configure it, or register a class that you cannot annotate (for example, a class from a third-party library).
+
+## 6. `@Component` vs `@Bean`
+
+These are two common ways to register beans.
+
+### `@Component` – automatic detection
+
+```java
+@Component
+public class UserService {
+}
+```
+
+Spring detects the class through component scanning and registers it as a bean.
+
+### `@Bean` – explicit registration
+
+```java
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public UserService userService() {
+        return new UserService();
+    }
+}
+```
+
+Here, you explicitly provide a method that creates and returns the object.
+
+| `@Component` | `@Bean` |
+|---|---|
+| Applied to a class. | Applied to a method. |
+| Spring detects the class through component scanning. | Spring processes the method and registers its returned object. |
+| Useful for application classes that you develop. | Useful when you need explicit creation or configuration, including third-party classes. |
+
+**Remember:**
+- `@Component` – Let Spring discover this class.
+- `@Bean` – Here is a method that creates the object Spring should manage.
+
+Both approaches register beans in the same IoC Container.
+
+## 7. `@Configuration`
+
+`@Configuration` marks a class as a source of bean definitions, commonly through `@Bean` methods.
+
+```java
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Engine engine() {
+        return new Engine();
+    }
+}
+```
+
+`@Configuration` is not required for a class annotated with `@Component`.
+
+A `@Bean` method can also be declared in another Spring-managed component, but that uses **lite configuration mode**. A full `@Configuration` class provides proxy-based handling of calls between its `@Bean` methods.
+
+For example, in full configuration mode, a direct call from one `@Bean` method to another can return the existing singleton bean rather than creating a second instance.
+
+## 8. `@Primary` and `@Qualifier`
+
+These annotations help Spring choose the correct bean when multiple beans of the same type are available for injection.
+
+First, define an interface and two implementations:
+
+```java
+public interface PaymentService {
+    void pay();
+}
+```
+
+```java
+public class UpiPayment implements PaymentService {
+
+    @Override
+    public void pay() {
+        System.out.println("UPI Payment");
+    }
+}
+```
+
+```java
+public class CardPayment implements PaymentService {
+
+    @Override
+    public void pay() {
+        System.out.println("Card Payment");
+    }
+}
+```
+
+Register both using `@Configuration` and `@Bean`:
+
+```java
+@Configuration
+public class PaymentConfig {
+
+    @Bean
+    @Primary
+    public PaymentService upiPayment() {
+        return new UpiPayment();
+    }
+
+    @Bean
+    public PaymentService cardPayment() {
+        return new CardPayment();
+    }
+}
+```
+
+### `@Primary`
+
+`@Primary` marks the preferred bean when Spring has multiple candidates and no more specific selection is given.
+
+```java
+@Service
+public class OrderService {
+
+    private final PaymentService paymentService;
+
+    public OrderService(PaymentService paymentService) {
+        this.paymentService = paymentService;
+    }
+}
+```
+
+Here, Spring injects `upiPayment` because it is marked `@Primary`.
+
+### `@Qualifier`
+
+`@Qualifier` explicitly selects a bean by its qualifier (commonly its bean name).
+
+```java
+@Service
+public class OrderService {
+
+    private final PaymentService paymentService;
+
+    public OrderService(
+            @Qualifier("cardPayment") PaymentService paymentService) {
+        this.paymentService = paymentService;
+    }
+}
+```
+
+Here, Spring injects `cardPayment`, even though `upiPayment` is marked `@Primary`.
+
+| `@Primary` | `@Qualifier` |
+|---|---|
+| Marks a preferred/default candidate. | Selects a specific candidate at the injection point. |
+| Used on a bean definition. | Commonly used at the injection point. |
+
+**Remember:**
+- `@Primary` – Prefer this bean by default.
+- `@Qualifier` – Inject this specifically named/qualified bean.
+
+## 9. Bean Lifecycle
+
+The **bean lifecycle** is the sequence of stages a bean goes through, from creation until destruction.
+
+The diagram below shows the main stages.
+
+![Spring Bean Lifecycle](bean-lifecycle.png)
+
+### 1. Instantiation
+
+Spring creates the bean object.
+
+For example, Spring invokes the method below and obtains the returned object:
+
+```java
+@Bean
+public Engine engine() {
+    return new Engine();
+}
+```
+
+### 2. Population of Properties
+
+Spring supplies the bean's dependencies and populates its properties. This includes dependency injection.
+
+For example, Spring injects an `Engine` bean into a `Car` bean.
+
+### 3. Initialization
+
+After the bean has been created and its dependencies have been supplied, Spring performs initialization callbacks.
+
+Common initialization mechanisms include:
+
+- `@PostConstruct`
+- `InitializingBean.afterPropertiesSet()`
+- A custom init method configured using `@Bean(initMethod = "...")`
+
+When all are configured, their callback order is `@PostConstruct`, `afterPropertiesSet()`, then the custom init method. Bean post-processors also run before and after initialization callbacks.
+
+Example:
+
+```java
+@PostConstruct
+public void init() {
+    System.out.println("Bean initialized");
+}
+```
+
+### 4. Ready for Use
+
+After initialization and post-processing, the bean is ready for the application to use.
+
+### 5. Destruction
+
+When the application context shuts down, Spring invokes destruction callbacks for beans whose destruction lifecycle it manages.
+
+Common destruction mechanisms include:
+
+- `@PreDestroy`
+- `DisposableBean.destroy()`
+- A custom destroy method configured using `@Bean(destroyMethod = "...")`
+
+Example:
+
+```java
+@PreDestroy
+public void cleanup() {
+    System.out.println("Cleaning up before destruction");
+}
+```
+
+**Note:** Spring manages destruction callbacks for singleton beans when the application context closes. For prototype-scoped beans, Spring creates and configures them but does not manage their complete destruction lifecycle.
+
+## 10. Quick Revision
+
+| Concept | Meaning |
+|---|---|
+| IoC | Spring takes control of object creation and management. |
+| IoC Container | Creates, configures, wires, and manages beans. |
+| DI | Provides an object's required dependencies. |
+| Bean | An object managed by Spring. |
+| `@Component` | Lets Spring discover a class through component scanning. |
+| `@Bean` | Registers the object returned by a method. |
+| `@Configuration` | Marks a class as a source of bean definitions. |
+| `@Primary` | Marks the preferred bean candidate. |
+| `@Qualifier` | Selects a specific bean candidate. |
+| `@PostConstruct` | Runs an initialization callback. |
+| `@PreDestroy` | Runs a destruction callback. |
+
+### The big picture
+
+```text
+                    IoC
+                     |
+          Spring takes control
+                     |
+                     v
+               IoC Container
+                     |
+              Creates/manages
+                     |
+                     v
+                   Beans
+                     |
+              Need dependencies
+                     |
+                     v
+                    DI
+                     |
+           Dependencies injected
+                     |
+                     v
+              Application runs
+```
+
+## Suggested Revision Order
+
+1. IoC and IoC Container
+2. Dependency Injection
+3. Beans
+4. `@Configuration` and `@Bean`
+5. `@Component` vs `@Bean`
+6. `@Primary` and `@Qualifier`
+7. Bean Lifecycle
+
+**Key takeaway:** Understand how Spring creates beans, injects dependencies, chooses between multiple beans, and manages their lifecycle. These concepts form the foundation of Spring Core and are used throughout Spring Boot.
