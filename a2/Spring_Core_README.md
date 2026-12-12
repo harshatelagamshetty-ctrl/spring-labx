@@ -73,7 +73,7 @@ A **Spring Bean** is an object that is created, configured, and managed by the S
 
 For example, when Spring creates and manages an `Engine` object, that object is called an `Engine` bean.
 
-## 5. Registering Beans: `@Configuration` + `@Bean`
+## 5. Registering Beans: `@Configuration + `@Bean`
 
 One common way to register a bean is to define it explicitly using a `@Bean` method inside a `@Configuration` class.
 
@@ -275,7 +275,8 @@ The **bean lifecycle** is the sequence of stages a bean goes through, from creat
 
 The diagram below shows the main stages.
 
-![Spring Bean Lifecycle](bean-lifecycle.png)
+<img width="1365" height="674" alt="image" src="https://github.com/user-attachments/assets/da18a600-28ec-4291-a1db-af677d127e48" />
+
 
 ### 1. Instantiation
 
