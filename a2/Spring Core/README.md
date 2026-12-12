@@ -385,14 +385,186 @@ public void cleanup() {
               Application runs
 ```
 
-## Suggested Revision Order
 
-1. IoC and IoC Container
-2. Dependency Injection
-3. Beans
-4. `@Configuration` and `@Bean`
-5. `@Component` vs `@Bean`
-6. `@Primary` and `@Qualifier`
-7. Bean Lifecycle
+
+========================================
+   IMPORTANT SPRING BOOT ANNOTATIONS
+========================================
+
+1. @Component
+----------------
+Purpose:
+Marks a class as a Spring-managed component.
+Spring automatically detects it through component scanning
+and registers it as a bean.
+
+2. @Service
+----------------
+Purpose:
+Used to identify the service or business logic layer.
+
+3. @Repository
+----------------
+Purpose:
+Used to identify the data access layer.
+Also supports persistence exception translation.
+
+4. @Configuration
+----------------
+Purpose:
+Marks a class as a source of bean definitions.
+
+5. @Bean
+----------------
+Purpose:
+Explicitly registers the object returned by a method
+as a Spring Bean.
+
+6. @Autowired
+----------------
+Purpose:
+Automatically injects dependencies into a class.
+
+Note:
+Optional when the class has only one constructor.
+
+7. @Qualifier
+----------------
+Purpose:
+Selects a specific bean when multiple beans
+of the same type are available.
+
+8. @Primary
+----------------
+Purpose:
+Marks a bean as the preferred candidate when
+multiple beans of the same type are available.
+
+9. @Scope
+----------------
+Purpose:
+Defines the scope of a Spring Bean.
+
+Important scopes:
+- Singleton (Default)
+- Prototype
+- Request
+- Session
+
+10. @Lazy
+----------------
+Purpose:
+Delays bean initialization until it is first requested.
+
+11. @Value
+----------------
+Purpose:
+Injects values from application.properties
+or other supported property sources.
+
+Example:
+
+@Value("${app.name}")
+private String appName;
+
+12. @PostConstruct
+----------------
+Purpose:
+Executes initialization logic after dependency injection.
+
+13. @PreDestroy
+----------------
+Purpose:
+Executes cleanup logic before a managed bean is destroyed.
+
+14. @RestController
+----------------
+Purpose:
+Used to create REST API controllers.
+
+Combines:
+- @Controller
+- @ResponseBody
+
+15. @Controller
+----------------
+Purpose:
+Handles Spring MVC web requests and typically
+returns view names.
+
+16. @ComponentScan
+----------------
+Purpose:
+Specifies packages that Spring should scan
+to discover components.
+
+Note:
+@SpringBootApplication includes component scanning
+by default from the main application package
+and its subpackages.
+
+
+========================================
+       QUICK REVISION
+========================================
+
+@Component       -> General-purpose bean.
+
+@Service          -> Business logic layer.
+
+@Repository       -> Data access layer.
+
+@Configuration   -> Configuration class.
+
+@Bean             -> Explicit bean registration.
+
+@Autowired        -> Dependency injection.
+
+@Qualifier        -> Select a specific bean.
+
+@Primary          -> Default preferred bean.
+
+@Scope            -> Define bean scope.
+
+@Lazy             -> Lazy initialization.
+
+@Value            -> Inject property values.
+
+@PostConstruct    -> Initialization callback.
+
+@PreDestroy       -> Destruction callback.
+
+@RestController   -> REST API controller.
+
+@Controller       -> MVC controller.
+
+@ComponentScan    -> Component scanning.
+
+
+========================================
+       STUDY PRIORITY
+========================================
+
+HIGH PRIORITY:
+1. @Component
+2. @Service
+3. @Repository
+4. @Configuration
+5. @Bean
+6. @Autowired
+7. @Qualifier
+8. @Primary
+9. @Scope
+10. @Value
+11. @PostConstruct
+12. @PreDestroy
+
+UNDERSTAND:
+13. @Lazy
+14. @RestController
+15. @Controller
+16. @ComponentScan
+
+========================================
 
 **Key takeaway:** Understand how Spring creates beans, injects dependencies, chooses between multiple beans, and manages their lifecycle. These concepts form the foundation of Spring Core and are used throughout Spring Boot.
