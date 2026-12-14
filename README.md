@@ -273,7 +273,7 @@ Tick the last column as you finish each lab and commit it.
 | A3.1 | Write your own auto-configuration (a tiny starter) | Medium | 🧩 | ✅ |
 | A3.2 | Typed configuration and profiles | Easy | 🧩 | ✅ |
 | A4.1 | Listings API: DTOs, mapper, `201` + `Location`, MockMvc test | Medium | 🧩 | ✅ |
-| A4.2 | `Idempotency-Key` for safe retries on `POST /bids` | Hard | 🧩 | ☐ |
+| A4.2 | `Idempotency-Key` for safe retries on `POST /bids` | Hard | 🧩 | ✅ |
 | A5.1 | Class-level `@MinBidIncrement` with a testable validator | Medium | 🧩 | ☐ |
 | A5.2 | Validation groups and cross-field rules | Medium | 🧩 | ☐ |
 | A6.1 | `GlobalExceptionHandler` with `ProblemDetail` and field errors | Medium | 🧩 | ☐ |
