@@ -59,7 +59,8 @@ src/main/java/com/example/MinBidIncrement_Validator/
 Uses H2 in-memory database for storing auction listings and bids.
 
 #POSTMAN ss
-<img width="1482" height="1062" alt="image" src="https://github.com/user-attachments/assets/cb7807fa-b8e4-48b5-b688-656fef55796d" />
+<img width="483" height="331" alt="image" src="https://github.com/user-attachments/assets/39c9c84d-fdab-48b6-a5fa-7148ed76efe9" />
+
 
 <img width="978" height="743" alt="image" src="https://github.com/user-attachments/assets/1053b04d-94b0-41fb-9a32-e25172ad73c6" />
 
