@@ -52,5 +52,6 @@ The following screenshots demonstrate the exception-handling mechanism and the c
 
 
 ### 3. Auction Closed – 409 CONFLICT
-<img width="571" height="563" alt="image" src="https://github.com/user-attachments/assets/eff00520-91db-485d-8afd-3e5af5e6cfbe" />
+<img width="984" height="636" alt="image" src="https://github.com/user-attachments/assets/5fa43733-ad16-4d56-bdb4-22b856413806" />
+
 
