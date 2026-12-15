@@ -44,7 +44,13 @@ exceptions/
 The following screenshots demonstrate the exception-handling mechanism and the corresponding HTTP responses for different scenarios.
 
 ### 1. Resource Not Found – 404 NOT FOUND
+<img width="1005" height="665" alt="image" src="https://github.com/user-attachments/assets/11be8e83-81dd-4403-9fb6-823010e84bf8" />
+
 
 ### 2. Duplicate Resource – 409 CONFLICT
+<img width="907" height="608" alt="image" src="https://github.com/user-attachments/assets/6d8c8103-52fb-44f5-84ea-3c3849a1954e" />
+
 
 ### 3. Auction Closed – 409 CONFLICT
+<img width="571" height="563" alt="image" src="https://github.com/user-attachments/assets/eff00520-91db-485d-8afd-3e5af5e6cfbe" />
+
