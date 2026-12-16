@@ -1,4 +1,5 @@
 # Global Exception Handling in Spring Boot
+(Global Exception Handler Class)
 
 ## Overview
 This project demonstrates centralized exception handling in Spring Boot using `@RestControllerAdvice` and `@ExceptionHandler`.
