@@ -187,6 +187,10 @@ With LAZY fetching, Hibernate delays loading associated entities until they are 
 
 When we access those associations repeatedly inside a loop, additional database queries can occur.
 
+THIS ARE THE SQL LOGS DUE TO N+1 PROBLEM
+<img width="779" height="114" alt="image" src="https://github.com/user-attachments/assets/f15ad5a8-deb3-49c3-bb56-6d5664e07387" />
+
+
 **N+1 = One initial query + multiple additional queries.**
 
 ---
@@ -226,6 +230,10 @@ List<Student> students =
 Hibernate fetches Students and their Departments together using an appropriate fetching strategy, typically a SQL JOIN for this example.
 
 This avoids repeatedly fetching each Department individually.
+
+ONLY ONE SQL LOG IN THE CONSOLE (SOLVING THE N+1 PROBLEM USING ENTITYGRAPH)
+<img width="1198" height="39" alt="image" src="https://github.com/user-attachments/assets/5e0710f1-c93c-418c-abd3-b24b586560bd" />
+
 
 ### EntityGraph vs JOIN FETCH
 
