@@ -38,5 +38,11 @@ A simple Spring Boot application demonstrating pagination and sorting using **Sp
 ## Key Takeaway
 
 **Pageable = Request | Page<T> = Response**
+**POSTMAN SCREENSHOTS**
+<img width="1212" height="723" alt="image" src="https://github.com/user-attachments/assets/a09bcc4b-5498-445b-af9d-d3c2cb4452c6" />
+
+<img width="361" height="454" alt="image" src="https://github.com/user-attachments/assets/32648755-4485-4b6b-8b50-658ac702897b" />
+
+
 
 Pagination improves application performance by retrieving records in smaller, manageable chunks instead of fetching all records at once.
