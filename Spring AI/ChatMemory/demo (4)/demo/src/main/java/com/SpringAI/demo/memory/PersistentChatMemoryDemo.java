@@ -26,7 +26,7 @@ public class PersistentChatMemoryDemo {
                 .chatMemoryRepository(chatMemoryRepository)
                 .maxMessages(10)
                 .build();
-        this.chatMemoryRepository = chatMemoryRepository1;
+        this.chatMemoryRepository = chatMemoryRepository;
     }
     @GetMapping("/persistent-first")
     public String first(@RequestParam String conversationId,
