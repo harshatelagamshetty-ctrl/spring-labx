@@ -183,7 +183,9 @@ Each lab is an independent project. Check its `application.properties` for the d
 
 ## 🙋 About me
 
-**Telagamshetty Harsha Vardhan**, second-year Computer Science student at SRM Institute of Science and Technology (class of 2029), minoring in Cyber Security. I am working towards **Application Security Engineering**, with backend development as the foundation and AI security as the long-term specialisation.
+**Telagamshetty Harsha Vardhan**, second-year Computer Science student at SRM Institute of Science and Technology (class of 2029).
+
+**Looking for Java Developer and Backend Developer internship roles.**
 
 **Open to backend and applied AI internships.**
 
