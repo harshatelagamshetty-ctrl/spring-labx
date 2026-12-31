@@ -4,6 +4,7 @@ import org.example.looselyCoupled.EmailNotification;
 
 public class OrderService {
     EmailNotification emailNotification;
+    // Dependency Injection Through Contructor(Loose Coupling)
     public OrderService(EmailNotification emailNotification) {
         this.emailNotification = emailNotification;
     }
