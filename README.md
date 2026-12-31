@@ -1,6 +1,24 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Spring-labx: from dependency injection to Retrieval-Augmented Generation"/>
+<code>@SpringBootApplication</code>
+
+# Spring-labx
+
+**From dependency injection to Retrieval-Augmented Generation**
+
+</div>
+
+```mermaid
+flowchart LR
+    n0(["Spring Core"]) --> n1(["REST + JPA"]) --> n2(["Security + JWT"]) --> n3(["Spring AI"]) --> n4(["RAG + Tools"])
+    style n0 fill:#0b1220,stroke:#4ade80,stroke-width:2px,color:#4ade80
+    style n1 fill:#0b1220,stroke:#34d399,stroke-width:2px,color:#34d399
+    style n2 fill:#0b1220,stroke:#22d3ee,stroke-width:2px,color:#22d3ee
+    style n3 fill:#0b1220,stroke:#60a5fa,stroke-width:2px,color:#60a5fa
+    style n4 fill:#0b1220,stroke:#a78bfa,stroke-width:2px,color:#a78bfa
+```
+
+<div align="center">
 
 <br/>
 
@@ -12,30 +30,59 @@
 
 </div>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 ## ✨ Highlights
 
-<sub>Click a card to open the lab.</sub>
+<sub>Click a title to open the lab.</sub>
 
 <table>
 <tr>
-<td width="50%"><a href="Spring%20AI/RAG"><img src="assets/rag.svg" width="100%" alt="RAG with citations"/></a></td>
-<td width="50%"><a href="Spring%20Security/JWT%20Authentication"><img src="assets/jwt.svg" width="100%" alt="Stateless JWT authentication"/></a></td>
+<td width="50%" valign="top">
+<sub><b>🟣 SPRING AI</b></sub>
+<h3><a href="Spring%20AI/RAG">RAG with citations</a></h3>
+<p>Ingest documents, search by meaning,<br/>answer only from retrieved context.</p>
+<code>GET /api/rag/ask</code>
+</td>
+<td width="50%" valign="top">
+<sub><b>🔵 SECURITY</b></sub>
+<h3><a href="Spring%20Security/JWT%20Authentication">Stateless JWT auth</a></h3>
+<p>BCrypt hashing, a custom filter and<br/>signed tokens that expire in one hour.</p>
+<code>Authorization: Bearer …</code>
+</td>
 </tr>
 <tr>
-<td width="50%"><a href="Spring%20AI/Tool%20Calling"><img src="assets/tools.svg" width="100%" alt="LLM tool calling"/></a></td>
-<td width="50%"><a href="Spring-Boot-Database/Idempotency%20Implementation"><img src="assets/idem.svg" width="100%" alt="Idempotent bidding"/></a></td>
+<td width="50%" valign="top">
+<sub><b>🔷 AGENTIC AI</b></sub>
+<h3><a href="Spring%20AI/Tool%20Calling">LLM tool calling</a></h3>
+<p>The model picks a Java method<br/>and Spring AI runs it.</p>
+<code>@Tool setAlarm(minutes)</code>
+</td>
+<td width="50%" valign="top">
+<sub><b>🟢 RELIABILITY</b></sub>
+<h3><a href="Spring-Boot-Database/Idempotency%20Implementation">Idempotent bidding</a></h3>
+<p>A retried request returns the<br/>original bid, not a second one.</p>
+<code>Idempotency-Key: …</code>
+</td>
 </tr>
 </table>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 ## 🗺️ The path
 
-<img src="assets/path.svg" width="100%" alt="Learning path: Java, Spring Core, Web, Data, Security, AI"/>
+```mermaid
+flowchart LR
+    n0(["<b>1. Java</b><br/>Generics, annotations"]) --> n1(["<b>2. Core</b><br/>IoC, DI, beans"]) --> n2(["<b>3. Web</b><br/>REST, validation"]) --> n3(["<b>4. Data</b><br/>JPA, paging"]) --> n4(["<b>5. Security</b><br/>Login, JWT"]) --> n5(["<b>6. AI</b><br/>RAG, tools"])
+    style n0 fill:#0b1220,stroke:#4ade80,stroke-width:2px,color:#4ade80
+    style n1 fill:#0b1220,stroke:#34d399,stroke-width:2px,color:#34d399
+    style n2 fill:#0b1220,stroke:#2dd4bf,stroke-width:2px,color:#2dd4bf
+    style n3 fill:#0b1220,stroke:#22d3ee,stroke-width:2px,color:#22d3ee
+    style n4 fill:#0b1220,stroke:#60a5fa,stroke-width:2px,color:#60a5fa
+    style n5 fill:#0b1220,stroke:#a78bfa,stroke-width:2px,color:#a78bfa
+```
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 ## 🔬 Under the hood
 
@@ -82,7 +129,7 @@ public OrderService(EmailNotification emailNotification) {
 }
 ```
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 ## 🤖 Spring AI
 
@@ -100,7 +147,7 @@ public OrderService(EmailNotification emailNotification) {
 | [Tool calling](<Spring AI/Tool Calling>) | Date, time and alarm tools |
 
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 ## ⚙️ Backend engineering
 
@@ -121,7 +168,7 @@ public OrderService(EmailNotification emailNotification) {
 | Security | [JWT](<Spring Security/JWT Authentication>) | Token issue, verification, stateless sessions |
 
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 ## 📸 Real requests, real responses
 
@@ -154,7 +201,7 @@ public OrderService(EmailNotification emailNotification) {
 </details>
 
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 ## 🚀 Run a lab
 
@@ -179,7 +226,7 @@ Each lab is an independent project. Check its `application.properties` for the d
 - Continuous integration with GitHub Actions
 
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 ## 🙋 About me
 
@@ -195,7 +242,7 @@ Each lab is an independent project. Check its `application.properties` for the d
 
 <div align="center">
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+---
 
 **⭐ If a lab here helped you, a star is welcome.**
 
