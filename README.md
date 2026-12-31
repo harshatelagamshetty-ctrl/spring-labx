@@ -1,47 +1,88 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:14532d,100:1e3a8a&height=220&section=header&text=spring-labx&fontSize=72&fontColor=ffffff&desc=Spring%20Boot%20%E2%80%A2%20Spring%20Security%20%E2%80%A2%20Spring%20AI&descSize=20&descAlignY=68&animation=fadeIn" width="100%" alt="spring-labx"/>
+<img src="assets/banner.svg" width="100%" alt="Spring-labx: from dependency injection to Retrieval-Augmented Generation"/>
 
-![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-6DB33F?logo=springboot&logoColor=white)
-![Spring AI](https://img.shields.io/badge/Spring%20AI-2.x-6DB33F?logo=spring&logoColor=white)
-![Spring Security](https://img.shields.io/badge/Spring%20Security-JWT-6DB33F?logo=springsecurity&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-JPA-4169E1?logo=postgresql&logoColor=white)
+<br/>
 
-**Focused, hands-on labs on how a modern Java backend works, from dependency injection to Retrieval-Augmented Generation.**
+![Java 17](https://img.shields.io/badge/Java%2017-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) ![Spring Boot 4](https://img.shields.io/badge/Spring%20Boot%204-6DB33F?style=for-the-badge&logo=springboot&logoColor=white) ![Spring AI 2](https://img.shields.io/badge/Spring%20AI%202-111827?style=for-the-badge&logo=spring&logoColor=white) ![Spring Security](https://img.shields.io/badge/Spring%20Security-0f766e?style=for-the-badge&logo=springsecurity&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
-[Highlights](#-start-here) · [Spring AI](#-spring-ai) · [Backend](#-backend-engineering) · [Run it](#-run-a-lab) · [About me](#-about-me)
+### Every concept isolated. Built in code. Taken apart to see how it works.
+
+[**✨ Highlights**](#-highlights) &nbsp;•&nbsp; [**🗺️ Path**](#️-the-path) &nbsp;•&nbsp; [**🔬 Under the hood**](#-under-the-hood) &nbsp;•&nbsp; [**📚 All labs**](#-spring-ai) &nbsp;•&nbsp; [**👋 About me**](#-about-me)
 
 </div>
 
----
+<img src="assets/divider.svg" width="100%" alt=""/>
 
-## 👋 Why this repo exists
+## ✨ Highlights
 
-Using a framework is easy. Explaining what it does is harder. Each lab here isolates **one concept** and builds it in code, many with written notes or screenshots of real requests and logs.
+<sub>Click a card to open the lab.</sub>
 
-## ⭐ Start here
+<table>
+<tr>
+<td width="50%"><a href="Spring%20AI/RAG"><img src="assets/rag.svg" width="100%" alt="RAG with citations"/></a></td>
+<td width="50%"><a href="Spring%20Security/JWT%20Authentication"><img src="assets/jwt.svg" width="100%" alt="Stateless JWT authentication"/></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="Spring%20AI/Tool%20Calling"><img src="assets/tools.svg" width="100%" alt="LLM tool calling"/></a></td>
+<td width="50%"><a href="Spring-Boot-Database/Idempotency%20Implementation"><img src="assets/idem.svg" width="100%" alt="Idempotent bidding"/></a></td>
+</tr>
+</table>
 
-Short on time? These four show the most.
+<img src="assets/divider.svg" width="100%" alt=""/>
 
-| Lab | What it demonstrates |
-|---|---|
-| 🔎 [**RAG pipeline**](<Spring AI/RAG>) | Document ingestion, similarity search and grounded answers **with citations** |
-| 🔐 [**JWT authentication**](<Spring Security/JWT Authentication>) | Stateless security: BCrypt, a custom filter, signed expiring tokens |
-| 🛠️ [**Tool calling**](<Spring AI/Tool Calling>) | An LLM invoking Java methods through `@Tool` |
-| 🔁 [**Idempotent bidding**](<Spring-Boot-Database/Idempotency Implementation>) | `Idempotency-Key` so a retried request does not create a second bid |
+## 🗺️ The path
 
-### How the RAG lab works
+<img src="assets/path.svg" width="100%" alt="Learning path: Java, Spring Core, Web, Data, Security, AI"/>
+
+<img src="assets/divider.svg" width="100%" alt=""/>
+
+## 🔬 Under the hood
+
+### 🔎 How a question becomes a cited answer
 
 ```mermaid
 flowchart LR
-    D[Text documents] --> E[Embedding model] --> V[(Vector store)]
-    Q[Question] --> S[Top-k similarity search]
+    subgraph Ingest
+      D[📄 Text files] --> E[🧬 Embeddings] --> V[(🗄️ Vector store)]
+    end
+    subgraph Ask
+      Q[❓ Question] --> S[🎯 Top-k search] --> P[📝 Context-only prompt] --> L[🤖 LLM] --> A[✅ Answer + citations]
+    end
     V --> S
-    S --> P[Context-only prompt] --> L[LLM] --> A[Answer + citations]
 ```
 
-The prompt tells the model to answer only from retrieved context, and to say so when the answer is not there.
+### 🔐 How a JWT request is authenticated
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Client
+    participant A as API
+    participant F as JwtFilter
+    participant DB as PostgreSQL
+    U->>A: POST /api/login
+    A->>DB: load user, check BCrypt hash
+    A-->>U: signed JWT (1 hour)
+    U->>F: GET /api/hello + Bearer token
+    F->>F: verify signature and expiry
+    F->>DB: load user and role
+    F-->>U: 200 OK
+```
+
+### 🧩 The one idea behind Spring
+
+```java
+// Tightly coupled: the class builds its own dependency
+EmailNotification emailNotification = new EmailNotification();
+
+// Loosely coupled: the dependency is handed in
+public OrderService(EmailNotification emailNotification) {
+    this.emailNotification = emailNotification;
+}
+```
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 🤖 Spring AI
 
@@ -57,6 +98,9 @@ The prompt tells the model to answer only from retrieved context, and to say so 
 | [Embeddings](<Spring AI/Embeddings>) | Vector generation and semantic search |
 | [RAG](<Spring AI/RAG>) | Ingest, search, ask, cite |
 | [Tool calling](<Spring AI/Tool Calling>) | Date, time and alarm tools |
+
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## ⚙️ Backend engineering
 
@@ -76,11 +120,41 @@ The prompt tells the model to answer only from retrieved context, and to say so 
 | Security | [Login flow](<Spring Security/Login Flow>) | `UserDetailsService`, password hashing |
 | Security | [JWT](<Spring Security/JWT Authentication>) | Token issue, verification, stateless sessions |
 
-## 📸 Proof it runs
 
-A RAG `ask` request from Postman:
+<img src="assets/divider.svg" width="100%" alt=""/>
 
-<img src="https://github.com/user-attachments/assets/5bda89c4-6791-4e1e-9208-f2475ff24434" width="85%" alt="RAG answer in Postman"/>
+## 📸 Real requests, real responses
+
+<sub>Click to expand.</sub>
+
+<details>
+<summary><b>🔎 RAG: asking a question</b></summary>
+<br/>
+<img src="https://github.com/user-attachments/assets/5bda89c4-6791-4e1e-9208-f2475ff24434" width="90%" alt="🔎 RAG: asking a question"/>
+</details>
+<details>
+<summary><b>⏰ Tool calling: setting an alarm</b></summary>
+<br/>
+<img src="https://github.com/user-attachments/assets/7013beb8-18d2-4977-8287-a6aadb6f68b0" width="90%" alt="⏰ Tool calling: setting an alarm"/>
+</details>
+<details>
+<summary><b>📟 Tool calling: the server logs</b></summary>
+<br/>
+<img src="https://github.com/user-attachments/assets/2d8711b8-12b9-4caa-aefc-5138ea411e23" width="90%" alt="📟 Tool calling: the server logs"/>
+</details>
+<details>
+<summary><b>🧠 Persistent conversation memory</b></summary>
+<br/>
+<img src="https://github.com/user-attachments/assets/dd887246-33d6-4382-bd57-a6168afad86c" width="90%" alt="🧠 Persistent conversation memory"/>
+</details>
+<details>
+<summary><b>🧬 Semantic search</b></summary>
+<br/>
+<img src="https://github.com/user-attachments/assets/9931495b-b293-4ed0-b230-a3da880d1a41" width="90%" alt="🧬 Semantic search"/>
+</details>
+
+
+<img src="assets/divider.svg" width="100%" alt=""/>
 
 ## 🚀 Run a lab
 
@@ -104,6 +178,9 @@ Each lab is an independent project. Check its `application.properties` for the d
 - A single Docker Compose setup for the database
 - Continuous integration with GitHub Actions
 
+
+<img src="assets/divider.svg" width="100%" alt=""/>
+
 ## 🙋 About me
 
 **Telagamshetty Harsha Vardhan**, second-year Computer Science student at SRM Institute of Science and Technology (class of 2029), minoring in Cyber Security. I am working towards **Application Security Engineering**, with backend development as the foundation and AI security as the long-term specialisation.
@@ -115,3 +192,11 @@ Each lab is an independent project. Check its `application.properties` for the d
 [![GFG](https://img.shields.io/badge/GeeksforGeeks-profile-2F8D46?logo=geeksforgeeks&logoColor=white)](https://geeksforgeeks.org/profile/harshatelakw5c)
 
 **Related project:** [AgriBid Nexus](https://github.com/harshatelagamshetty-ctrl/agribid-nexus), a reverse-auction platform for agricultural procurement.
+
+<div align="center">
+
+<img src="assets/divider.svg" width="100%" alt=""/>
+
+**⭐ If a lab here helped you, a star is welcome.**
+
+</div>
